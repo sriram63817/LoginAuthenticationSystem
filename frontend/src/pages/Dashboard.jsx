@@ -115,7 +115,7 @@ function Dashboard() {
       <header className="dashboard-header">
         <div>
           <h1>My Dashboard</h1>
-          <p>User Authentication System</p>
+          <p></p>
         </div>
 
         <span className="active-badge">
@@ -187,9 +187,7 @@ function Dashboard() {
 
       </main>
 
-      <footer className="dashboard-footer">
-        Secure User Authentication System
-      </footer>
+     
 
     </div>
   );

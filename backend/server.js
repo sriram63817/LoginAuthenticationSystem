@@ -1,4 +1,7 @@
 
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const express = require("express");
