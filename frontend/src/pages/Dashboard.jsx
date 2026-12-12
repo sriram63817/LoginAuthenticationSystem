@@ -1,9 +1,73 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Dashboard.css";
 
 const API = "https://login-auth-system-gi40.onrender.com/api/auth";
 const TIMEOUT = 30;
+
+const features = [
+  {
+    title: "My Profile",
+    icon: "👤",
+    description: "View and manage your personal details",
+    path: "/profile"
+  },
+  {
+    title: "Attendance",
+    icon: "📅",
+    description: "Track your daily attendance",
+    path: "/attendance"
+  },
+  {
+    title: "Leave Management",
+    icon: "🏖️",
+    description: "Apply and manage leave requests",
+    path: "/leave"
+  },
+  {
+    title: "Tasks",
+    icon: "✅",
+    description: "Manage your daily activities",
+    path: "/tasks"
+  },
+  {
+    title: "Calendar",
+    icon: "🗓️",
+    description: "View your events and schedules",
+    path: "/calendar"
+  },
+  {
+    title: "Notifications",
+    icon: "🔔",
+    description: "Check your latest notifications",
+    path: "/notifications"
+  },
+  {
+    title: "Reports",
+    icon: "📊",
+    description: "View your activity reports",
+    path: "/reports"
+  },
+  {
+    title: "Settings",
+    icon: "⚙️",
+    description: "Manage your account settings",
+    path: "/settings"
+  },
+  {
+    title: "Help & Support",
+    icon: "🎧",
+    description: "Get help and contact support",
+    path: "/support"
+  },
+  {
+    title: "About App",
+    icon: "ℹ️",
+    description: "Learn more about this application",
+    path: "/about"
+  }
+];
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -19,7 +83,7 @@ function Dashboard() {
         credentials: "include"
       });
     } catch {
-      // Navigate even if logout request fails
+      // Navigate even if request fails
     }
 
     navigate("/login", { replace: true });
@@ -69,7 +133,7 @@ function Dashboard() {
     }
   }, [remaining, user, logout]);
 
-  // Reset timer on user activity
+  // Reset timer on activity
   useEffect(() => {
     if (!user) return;
 
@@ -115,12 +179,10 @@ function Dashboard() {
       <header className="dashboard-header">
         <div>
           <h1>My Dashboard</h1>
-          <p></p>
+          <p>Welcome to your personal workspace</p>
         </div>
 
-        <span className="active-badge">
-          ● Active
-        </span>
+        <span className="active-badge">● Active</span>
       </header>
 
       <main className="dashboard-content">
@@ -137,9 +199,7 @@ function Dashboard() {
             {formatTime(remaining)}
           </div>
 
-          <p>
-            Your session will expire after inactivity.
-          </p>
+          <p>Your session will expire after inactivity.</p>
 
           <div className="timer-track">
             <div
@@ -174,9 +234,7 @@ function Dashboard() {
 
             <div className="detail-item">
               <span>Account Status</span>
-              <strong className="status-text">
-                ● Logged In
-              </strong>
+              <strong className="status-text">● Logged In</strong>
             </div>
           </div>
 
@@ -187,7 +245,36 @@ function Dashboard() {
 
       </main>
 
-     
+      <section className="features-section">
+        <h2>More Features</h2>
+
+        <div className="features-grid">
+          {features.map((feature) => (
+            <div
+              className="feature-card"
+              key={feature.path}
+              onClick={() => navigate(feature.path)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  navigate(feature.path);
+                }
+              }}
+            >
+              <div className="feature-icon">{feature.icon}</div>
+
+              <div className="feature-title">
+                {feature.title}
+              </div>
+
+              <div className="feature-description">
+                {feature.description}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
     </div>
   );
