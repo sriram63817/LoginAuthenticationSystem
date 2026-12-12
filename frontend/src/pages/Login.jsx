@@ -1,9 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
-const API = "http://localhost:5000/api/auth";
-
+const API = "https://login-auth-system-gi40.onrender.com/api/auth";
 function Login() {
   const navigate = useNavigate();
 

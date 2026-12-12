@@ -2,6 +2,7 @@
 const dns = require("dns");
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const express = require("express");
@@ -13,35 +14,39 @@ const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
+// Trust Render proxy for secure cookies
+app.set("trust proxy", 1);
+
 // CORS Configuration
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: [
+        "http://localhost:5173",
+        "https://localhost",
+        "capacitor://localhost"
+    ],
     credentials: true
 }));
 
 app.use(express.json());
 
-// Session Management - 30 Seconds Timeout
+// Session Management
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
 
-    // Reset session expiry on each request
     rolling: true,
 
-    // MongoDB Session Store
     store: MongoStore.create({
         mongoUrl: process.env.MONGO_URI,
         ttl: 30
     }),
 
-    // Cookie Settings
     cookie: {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
-        maxAge: 10 * 1000
+        secure: true,
+        sameSite: "none",
+        maxAge: 30 * 1000
     }
 }));
 
@@ -57,12 +62,16 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-    await connectDB();
+    try {
+        await connectDB();
 
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-        console.log("Session Timeout: 30 Seconds");
-    });
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+            console.log("Session Timeout: 30 Seconds");
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error);
+    }
 };
 
 startServer();
